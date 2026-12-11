@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Surveillance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><circle cx="12" cy="11" r="2.5"/></svg>
+      <span>Security Surveillance</span>
+    </div>
+    <div class="top-right">
+      <span class="status"><i class="pulse"></i> System online</span>
+      <span class="clock" id="clock"></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- summary cards -->
+    <section class="cards">
+      <div class="card">
+        <div class="ico blue">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div><b id="s-people">0</b><span>People in view</span></div>
+      </div>
+      <div class="card">
+        <div class="ico green">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg>
+        </div>
+        <div><b id="s-vehicles">0</b><span>Vehicles in view</span></div>
+      </div>
+      <div class="card">
+        <div class="ico red">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>
+        </div>
+        <div><b id="s-zone">0</b><span>In restricted zone</span></div>
+      </div>
+      <div class="card">
+        <div class="ico orange">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        </div>
+        <div><b id="s-fps">0</b><span>Frames per second</span></div>
+      </div>
+    </section>
+
+    <div class="grid">
+
+      <!-- video -->
+      <section class="panel video">
+        <div class="panel-head">
+          <div>
+            <b>Camera 01</b>
+            <small>Source: {{ source }}</small>
+          </div>
+          <span class="live"><i></i> LIVE</span>
+        </div>
+        <div class="screen">
+          <img id="feed" src="{{ url_for('video_feed') }}" alt="Live camera feed">
+        </div>
+        <div class="controls">
+          <label class="switch">
+            <input type="checkbox" id="zone-toggle" checked>
+            <span class="slider"></span>
+            <em>Restricted zone alerts</em>
+          </label>
+          <small>Model: {{ model }}</small>
+        </div>
+      </section>
+
+      <!-- right column -->
+      <aside class="side">
+
+        <section class="panel">
+          <div class="panel-head"><b>Objects detected</b><small>unique, since start</small></div>
+          <div class="bars" id="bars">
+            <div class="empty">Waiting for detections...</div>
+          </div>
+        </section>
+
+        <section class="panel log">
+          <div class="panel-head">
+            <b>Alert log</b>
+            <span class="count" id="alert-count">0</span>
+          </div>
+          <div class="alerts" id="alerts">
+            <div class="empty">No alerts yet</div>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
